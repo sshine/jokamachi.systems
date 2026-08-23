@@ -1,0 +1,90 @@
+{{/* jokamachi.systems override of hugo-theme-booklet's head.html.
+     Copies the theme's head verbatim, then appends our site.css so its
+     rules override theme styles in the cascade. */}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ hugo.Generator }}
+
+{{/* Apply persisted theme synchronously, before the first paint, to avoid
+     a flash of dark content when the user previously selected light mode.
+     Mirrors the toggle logic in assets/js/theme-toggle.js. */}}
+<script>
+  (function () {
+    try {
+      var s = localStorage.getItem("hb-theme");
+      if (s === "dark" || s === "light") {
+        document.documentElement.setAttribute("data-theme", s);
+      }
+    } catch (_) {}
+  })();
+</script>
+
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{- with site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
+{{ $desc := "" }}
+{{- with .Description }}{{ $desc = . }}{{ else }}{{ with site.Params.description }}{{ $desc = . }}{{ end }}{{ end -}}
+{{ with $desc }}<meta name="description" content="{{ . }}">{{ end }}
+{{ with site.Params.favicon }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+{{ $shared := resources.Get "css/styles.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $shared.RelPermalink }}" integrity="{{ $shared.Data.Integrity }}">
+{{ if .IsHome }}
+  {{ $landing := resources.Get "css/landing.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $landing.RelPermalink }}" integrity="{{ $landing.Data.Integrity }}">
+{{ else }}
+  {{ $chapter := resources.Get "css/chapter.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $chapter.RelPermalink }}" integrity="{{ $chapter.Data.Integrity }}">
+{{ end }}
+
+{{/*
+  Theme color override — emitted *after* the main stylesheets so the cascade
+  picks our --hue last. All warm-tone variables (--ember, --forge, --furnace,
+  --spark) derive from a single OKLCH hue. Sites pick a palette in hugo.toml:
+
+    [params.theme]
+      color = "orange"   # "orange" (default) | "green" | "cyan" | "purple"
+      # hue = 175        # optional: explicit OKLCH hue, overrides `color`
+*/}}
+{{ $hue := 50 }}
+{{ with site.Params.theme }}
+  {{ if .hue }}
+    {{ $hue = .hue }}
+  {{ else if eq .color "green" }}
+    {{ $hue = 145 }}
+  {{ else if eq .color "cyan" }}
+    {{ $hue = 210 }}
+  {{ else if eq .color "purple" }}
+    {{ $hue = 310 }}
+  {{ end }}
+{{ end }}
+<style>:root { --hue: {{ $hue }}; }</style>
+
+{{ template "_internal/opengraph.html" . }}
+{{ template "_internal/twitter_cards.html" . }}
+
+{{- with .OutputFormats.Get "rss" -}}
+  {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
+{{- end }}
+
+{{/* jokamachi.systems site-specific overrides — must come last so they
+     win the cascade against the theme's stylesheets above. */}}
+<link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+
+{{/* Alpine.js — opt-in per page via `alpine: true` in front matter.
+     Pinned version + defer so it doesn't block first paint.
+
+     TODO: add SRI integrity hash. Fetch the real one from
+     https://www.srihash.org/ or via `curl ...cdn.min.js | openssl
+     dgst -sha384 -binary | openssl base64 -A` and add an
+     `integrity=` attribute. Skipped here to avoid shipping a wrong
+     hash that silently breaks the script load. */}}
+{{ if .Params.alpine }}
+<script defer
+        src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+{{ end }}
+
+{{ block "head-extra" . }}{{ end }}

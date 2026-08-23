@@ -1,0 +1,21 @@
+# Hugo
+/public/
+/resources/
+.hugo_build.lock
+/themes/
+
+# Nix
+/.direnv/
+/result
+/result-*
+/public-result
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Agentic
+.claude/

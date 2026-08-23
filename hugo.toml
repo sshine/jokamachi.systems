@@ -1,0 +1,143 @@
+baseURL = "https://jokamachi.systems/"
+languageCode = "en-us"
+title = "Jōkamachi Systems"
+theme = "hugo-theme-booklet-dev"
+
+[taxonomies]
+booklet = "booklets"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+[params]
+  description = "A Kubernetes cluster company. Booklets, architecture, pricing."
+  brand = "jōkamachi.systems"
+  version = "v1.0.0"
+  author = "Jōkamachi Systems"
+
+  [params.theme]
+    color = "orange"
+
+  [params.topbar]
+    repoUrl = "https://git.jokamachi.systems/"
+
+  [params.hero]
+    eyebrow = "城下町 · CLUSTER ONLINE"
+    title = "<em>Sovereign</em> Kubernetes.<br><span class=\"glow-text\">Bare-metal</span> economics."
+    lede = "Production Kubernetes on Hetzner cloud and bare-metal, anywhere. Read the [architecture](/booklets/architecture/), see the [plans](/pricing/), or push some [code](/booklets/setup/)."
+
+    [[params.hero.actions]]
+      label = "Pricing"
+      url = "/pricing/"
+      style = "secondary"
+    [[params.hero.actions]]
+      label = "Architecture"
+      url = "/booklets/architecture/"
+      style = "secondary"
+    [[params.hero.actions]]
+      label = "About"
+      url = "/about/"
+      style = "secondary"
+
+    [[params.hero.stats]]
+      value = "100%"
+      label = "open source"
+    [[params.hero.stats]]
+      value = "1"
+      label = "managed customer"
+    [[params.hero.stats]]
+      value = "0"
+      label = "sales calls"
+
+  [params.features]
+    eyebrow = "§ WHAT WE DO"
+    title = "Production Kubernetes,<br><em>off the hyperscalers</em>."
+    lede = "You can achieve highly available clusters without locking yourself to a public cloud, and without staffing a dedicated senior DevOps team. The CNCF community has provided building blocks for a well-run cluster over the better part of a decade. We curate, package, and either run it for you — or hand you the keys."
+
+    [[params.features.items]]
+      tag = "HETZNER"
+      title = "Hetzner cloud VMs and dedicated servers"
+      body = "Hetzner is a German operator with datacentres in Germany, Finland, the US, and Singapore — privately held by its founder, GDPR-compliant by jurisdiction, and serving roughly 425,000 customers. They've been the price/performance benchmark in European hosting for over two decades and has gained its reputation in production, not by ad spend."
+
+    [[params.features.items]]
+      tag = "HIGH AVAILABILITY"
+      title = "Production-grade by default"
+      body = "Multi-zone control planes, automated upgrades, backups, monitoring, alerting, secrets rotation, RBAC scoped per workload, network policies. The CNCF community has spent the better part of a decade working out what a well-run Kubernetes cluster looks like — we propagate that recipe, refined through years of tinkering, to every cluster we run."
+
+    [[params.features.items]]
+      tag = "PORTABLE"
+      title = "Free, open-source software"
+      body = "Bootstrap scripts, Helm charts, kubenix management, operators — every line we run in production is [publicly released](https://git.jokamachi.systems/) and [well-documented](/booklets). Run it yourself if you'd rather, take it with you if you outgrow us. Built on a deliberately narrow cloud surface — VMs, virtual networks, storage volumes, load balancers — a recipe for portability. Hyperscalers offer a broader catalogue and bill for the convenience. We trade the proprietary catalogue for an open-source stack, and keep migration to another provider, or to a hybrid setup, on the roadmap."
+
+    [[params.features.items]]
+      tag = "AGENTIC"
+      title = "KAOS — agentic operator"
+      body = "[KAOS](/booklets/kaos) — the **K**ubernetes **A**gentic **O**perator **S**ubstrate — observes your cluster and proposes (or applies) changes under guardrails you configure and control. High-stakes or unfamiliar decisions pause for approval, with one-click escalation to an experienced human operator on call. Every decision streamed to the dashboard with the reasoning behind it."
+
+  [params.cta]
+    title = "Run Kubernetes <em>where you choose</em>."
+    lede = "Managed production clusters on Hetzner,<br>open-source platform you can take with you,<br>and operators on call — human, agentic, or both."
+    [[params.cta.actions]]
+      label = "Pricing"
+      url = "/pricing/"
+      style = "secondary"
+    [[params.cta.actions]]
+      label = "Architecture"
+      url = "/booklets/architecture/"
+      style = "secondary"
+    [[params.cta.actions]]
+      label = "Philosophy"
+      url = "/philosophy/"
+      style = "secondary"
+
+  [params.footer]
+    maxChapters = 5
+    tagline = "forged with Hugo"
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 10
+
+[[menu.main]]
+  name = "Philosophy"
+  url = "/philosophy/"
+  weight = 20
+
+[[menu.main]]
+  name = "Pricing"
+  url = "/pricing/"
+  weight = 30
+
+[[menu.main]]
+  name = "Sign up"
+  url = "/signup/"
+  weight = 40
+  [menu.main.params]
+    glow = true
+
+[[menu.main]]
+  name = "Learn"
+  url = "/booklets/"
+  weight = 50
+
+[[menu.main]]
+  name = "KAOS"
+  url = "/booklets/kaos/"
+  weight = 60
+
+[[menu.footer]]
+  name = "RSS"
+  url = "/index.xml"
+  weight = 10

@@ -1,0 +1,46 @@
+{{/* jokamachi.systems override of hugo-theme-booklet's topbar.html.
+     Same as the theme's, except the repo icon uses the vendor-neutral
+     `git-branch` glyph instead of `brand-github` — our repo lives at
+     git.jokamachi.systems, not GitHub. */}}
+<header class="topbar" role="banner">
+  <a class="brand" href="{{ "/" | relURL }}">
+    <span class="brand-mark">{{ partial "brand-mark.html" . }}</span>
+    {{ with site.Params.brand }}{{ . }}{{ else }}{{ site.Title }}{{ end }}
+    {{ with site.Params.version }}<small>{{ . }}</small>{{ end }}
+  </a>
+  <nav class="topbar-nav" aria-label="Primary">
+    {{ range site.Menus.main }}
+      {{ $active := or (eq $.RelPermalink .URL) (and (ne .URL "/") (hasPrefix $.RelPermalink .URL)) }}
+      {{ $glow := and .Params .Params.glow }}
+      {{ $classes := slice }}
+      {{ if $active }}{{ $classes = $classes | append "active" }}{{ end }}
+      {{ if $glow }}{{ $classes = $classes | append "is-glow" }}{{ end }}
+      <a href="{{ .URL | relURL }}"
+         {{ with $classes }}class="{{ delimit . " " }}"{{ end }}
+         {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="topbar-tools">
+    {{ if and site.Params.topbar.search site.Params.topbar.search.enabled }}
+      {{ $placeholder := site.Params.topbar.search.placeholder | default "Search booklets…" }}
+      <button class="search-trigger" type="button" data-hb-search disabled title="Search (coming soon)">
+        {{ partial "icon.html" (dict "name" "search") }}
+        <span>{{ $placeholder }}</span>
+        <span class="kbd">⌘K</span>
+      </button>
+    {{ end }}
+    <button class="icon-btn hb-theme-toggle" type="button" aria-label="Toggle color theme" data-hb-theme-toggle>
+      <span class="hb-theme-toggle__icon hb-theme-toggle__icon--dark">{{ partial "icon.html" (dict "name" "sun") }}</span>
+      <span class="hb-theme-toggle__icon hb-theme-toggle__icon--light">{{ partial "icon.html" (dict "name" "moon") }}</span>
+    </button>
+    {{ with site.Params.topbar.repoUrl }}
+      <a class="icon-btn" href="{{ . }}" target="_blank" rel="noreferrer noopener" aria-label="Source repository">
+        {{ partial "icon.html" (dict "name" "git-branch") }}
+      </a>
+    {{ end }}
+    {{ with site.Params.topbar.cta }}
+      <a class="btn-secondary" href="{{ .url | relURL }}">{{ .label }}</a>
+    {{ end }}
+  </div>
+</header>

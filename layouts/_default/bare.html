@@ -1,0 +1,19 @@
+{{/* Bare single-page layout — no chapter-head, no breadcrumb, no
+     chapter-meta (reading time, author, dates), no chapter-pager.
+     Just the rendered content inside the existing chapter-body
+     wrapper so the theme's CSS still applies.
+
+     Opt in by setting `layout: bare` in a page's front matter.
+     Used by transactional / non-article pages (e.g. /pricing/,
+     potentially /signup/) that aren't booklet chapters and read
+     poorly with article chrome attached. */}}
+{{ define "main" }}
+<article class="chapter">
+  <header class="chapter-head">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="chapter-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

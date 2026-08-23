@@ -1,0 +1,26 @@
+{{/*
+  bottom-cta — repeatable bottom-of-page CTA strip.
+
+  Renders three site-wide destinations as .btn-secondary buttons (the
+  same terminal-prompt style the homepage hero uses). The button matching
+  the current page is omitted so the strip never links to itself.
+
+  Defaults: Pricing, Architecture, About. Educational material lives in
+  the footer's "All Booklets" sitemap, so the bottom CTA stays focused
+  on the three commercial entry points.
+*/}}
+{{ $current := .Page.RelPermalink }}
+{{ $ctas := slice
+  (dict "url" "/pricing/" "label" "Pricing")
+  (dict "url" "/booklets/architecture/" "label" "Architecture")
+  (dict "url" "/about/" "label" "About")
+}}
+<div class="bottom-cta">
+  <div class="hero-actions">
+    {{ range $ctas }}
+      {{ if ne (.url | relURL) $current }}
+        <a href="{{ .url | relURL }}" class="btn-secondary">{{ .label }}</a>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>
